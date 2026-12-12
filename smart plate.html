@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPlate AI | Eat Well, Live Well</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --green:#173d32;
+ --light:#f5f7ef;
+ --lime:#c9dc8b;
+ --white:#fff;
+ --muted:#68766d;
+ --border:#e1e8dc;
+}
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--light);
+ color:#26352c;
+ line-height:1.6;
+}
+html{scroll-behavior:smooth}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+header{
+ background:var(--green);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+.logo{font:800 25px Manrope}
+.logo span{color:var(--lime)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:13px;font-weight:600;cursor:pointer}
+nav a:hover,nav a.active{color:var(--lime)}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.btn{
+ background:var(--green);
+ color:white;
+ border:0;
+ padding:13px 22px;
+ border-radius:30px;
+ font-weight:700;
+ cursor:pointer;
+ display:inline-block;
+ transition:.2s;
+}
+.btn:hover{background:#32634d;transform:translateY(-2px)}
+.btn.light{background:var(--lime);color:var(--green)}
+.page{display:none;animation:appear .35s}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.container{max-width:1150px;margin:auto;padding:0 25px}
+.hero{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:45px;
+ padding:75px 0;
+}
+.hero h1{
+ font:800 clamp(40px,5vw,65px)/1.1 Manrope;
+ color:var(--green);
+}
+.hero h1 span{color:#8aa64d}
+.hero p{margin:22px 0;color:var(--muted);max-width:500px}
+.hero img{
+ width:100%;
+ height:400px;
+ object-fit:cover;
+ border-radius:25px 90px 25px 25px;
+}
+.tagline{color:#78934c;font-size:12px;font-weight:800;letter-spacing:3px;margin-bottom:15px}
+.stats{
+ background:var(--green);
+ color:white;
+ padding:28px 0;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:15px}
+.stats strong{font:800 25px Manrope;color:var(--lime);display:block}
+.stats span{font-size:12px}
+.section{padding:75px 0}
+.heading{text-align:center;max-width:680px;margin:0 auto 40px}
+.heading h2{font:800 36px Manrope;color:var(--green)}
+.heading p{color:var(--muted);font-size:14px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+ background:white;
+ padding:25px;
+ border:1px solid var(--border);
+ border-radius:18px;
+}
+.card .emoji{font-size:32px}
+.card h3{font:700 19px Manrope;color:var(--green);margin:12px 0 8px}
+.card p{font-size:13px;color:var(--muted)}
+.page-title{padding:65px 0 30px}
+.page-title h1{font:800 42px Manrope;color:var(--green)}
+.page-title p{color:var(--muted);margin-top:10px;max-width:700px}
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:20px;
+ padding:25px;
+}
+.planner{
+ display:grid;
+ grid-template-columns:.85fr 1.15fr;
+ gap:22px;
+ padding-bottom:75px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700}
+.field input,.field select,.field textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:#fbfcf8;
+ outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8aa64d}
+.meal{
+ display:grid;
+ grid-template-columns:50px 1fr auto;
+ gap:12px;
+ align-items:center;
+ padding:13px 0;
+ border-bottom:1px solid var(--border);
+}
+.meal-icon{
+ width:48px;height:48px;
+ display:grid;place-items:center;
+ border-radius:14px;
+ background:#edf3df;
+ font-size:24px;
+}
+.meal h3{font-size:13px;color:var(--green)}
+.meal p{font-size:11px;color:var(--muted)}
+.meal time{font-size:11px;font-weight:700;color:#7b9148}
+.disclaimer{
+ background:#fff6e9;
+ border:1px solid #f1dfc5;
+ padding:14px;
+ border-radius:12px;
+ font-size:11px;
+ color:#765b3d;
+ margin-top:17px;
+}
+.searchbar{display:flex;gap:10px;margin-bottom:25px;flex-wrap:wrap}
+.searchbar input,.searchbar select{
+ padding:12px 16px;
+ <a href="SmartPlate Ai"></a>
+ border:1px solid var(--border);
+ border-radius:25px;
+ background:white;
+}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:75px}
+.food-card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:18px;
+ overflow:hidden;
+}
+.food-image{
+ height:145px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(130deg,#e8efd9,#fff3df);
+ font-size:55px;
+}
+.food-content{padding:18px}
+.food-content h3{color:var(--green)}
+.food-content p{font-size:12px;color:var(--muted);margin:7px 0}
+.pill{
+ display:inline-block;
+ background:#eff4e5;
+ color:#526b38;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:10px;
+}
+.budget-card ul{padding-left:20px;margin-top:10px}
+.budget-card li{font-size:13px;color:var(--muted);margin:5px 0}
+.about{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center;
+ padding-bottom:75px;
+}
+.about img{width:100%;height:350px;object-fit:cover;border-radius:20px}
+.about h2{font:800 32px Manrope;color:var(--green);margin-bottom:15px}
+.about p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.contact{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+ padding-bottom:75px;
+}
+.contact-info{
+ background:var(--green);
+ color:white;
+ padding:30px;
+ border-radius:20px;
+}
+.contact-info h2{font:800 28px Manrope;margin-bottom:15px}
+.contact-info p{font-size:13px;color:#dce6dd;margin:12px 0}
+.contact-form{display:grid;gap:14px}
+.contact-form textarea{min-height:110px}
+footer{background:#102e25;color:white;padding:40px 6% 20px}
+footer .brand{font:800 24px Manrope}
+footer p{font-size:12px;color:#d1ddd2;margin-top:10px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px;font-size:12px}
+.copyright{border-top:1px solid #ffffff30;margin-top:25px;padding-top:15px;font-size:11px;color:#bdcbbf}
+.toast{
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ background:var(--green);
+ color:white;
+ padding:12px 20px;
+ border-radius:30px;
+ display:none;
+ z-index:200;
+ font-size:12px;
+}
+.toast.show{display:block}
+@media(max-width:800px){
+ nav{
+  display:none;
+  position:absolute;
+  top:65px;left:0;right:0;
+  background:var(--green);
+  padding:25px;
+  flex-direction:column;
+ }
+ nav.open{display:flex}
+ .menu{display:block}
+ .hero,.planner,.about,.contact{grid-template-columns:1fr}
+ .cards,.food-grid{grid-template-columns:repeat(2,1fr)}
+ .hero img{height:300px}
+}
+@media(max-width:550px){
+ .cards,.food-grid{grid-template-columns:1fr}
+ .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:20px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .meal{grid-template-columns:45px 1fr}
+ .meal time{grid-column:2}
+ .hero h1{font-size:42px}
+ .page-title h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+<header>
+ <a href="#home" class="logo" data-page="home">SmartPlate<span>AI.</span></a>
+ <button class="menu" id="menuBtn">☰</button>
+ <nav id="nav">
+  <a href="#home" data-page="home" class="active">Home</a>
+  <a href="#planner" data-page="planner">Meal Planner</a>
+  <a href="#foods" data-page="foods">Food Guide</a>
+  <a href="#budget" data-page="budget">Budget Meals</a>
+  <a href="#about" data-page="about">About</a>
+  <a href="#contact" data-page="contact">Contact</a>
+ </nav>
+ <button class="btn light" data-go="planner">Plan my meals ↗</button>
+</header>
+<main>
+<section class="page active" id="home">
+ <div class="container hero">
+  <div>
+   <div class="tagline">YOUR EVERYDAY FOOD COMPANION</div>
+   <h1>Eat better. Live brighter. <span>One plate at a time.</span></h1>
+   <p>
+    Healthy eating does not need to be expensive or complicated.
+    Discover simple food ideas, plan your daily meals, and build
+    better eating habits with SmartPlate AI.
+   </p>
+   <button class="btn" data-go="planner">Create my meal plan ↗</button>
+   <button class="btn" style="background:transparent;color:#173d32;border:1px solid #173d32" data-go="foods">Explore foods</button>
+  </div>
+  <div>
+   <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1100&q=85" alt="Healthy balanced food">
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="container stats-grid">
+   <div><strong>01</strong><span>Know your food</span></div>
+   <div><strong>02</strong><span>Plan your meals</span></div>
+   <div><strong>03</strong><span>Save your budget</span></div>
+   <div><strong>04</strong><span>Build good habits</span></div>
+  </div>
+ </div>
+
+ <div class="container section">
+  <div class="heading">
+   <div class="tagline">HOW SMARTPLATE AI HELPS</div>
+   <h2>Healthy choices should fit your life.</h2>
+   <p>Small changes can make everyday food decisions easier.</p>
+  </div>
+  <div class="cards">
+   <div class="card">
+    <div class="emoji">🍲</div>
+    <h3>Simple Meal Ideas</h3>
+    <p>Find familiar combinations using rice, dal, vegetables, eggs, curd and fruits.</p>
+   </div>
+   <div class="card">
+    <div class="emoji">🕒</div>
+    <h3>Daily Meal Planning</h3>
+    <p>Organize breakfast, lunch, snacks and dinner according to your routine.</p>
+   </div>
+   <div class="card">
+    <div class="emoji">💰</div>
+    <h3>Budget-Friendly Food</h3>
+    <p>Explore practical meals using affordable and locally available ingredients.</p>
+   </div>
+  </div>
+  <div style="text-align:center;margin-top:30px">
+   <button class="btn" data-go="planner">Start planning ↗</button>
+  </div>
+ </div>
+</section>
+<section class="page" id="planner">
+ <div class="container">
+  <div class="page-title">
+   <div class="tagline">YOUR PLATE, YOUR PACE</div>
+   <h1>Create your daily meal plan.</h1>
+   <p>Tell us a little about your preferences. SmartPlate AI will suggest a sample day of meals.</p>
+  </div>
+  <div class="planner">
+   <div class="panel">
+    <h2 style="color:#173d32;margin-bottom:20px">Your preferences</h2>
+    <form id="plannerForm" class="form-grid">
+     <div class="field">
+      <label>Food preference</label>
+      <select id="diet">
+       <option value="veg">Vegetarian</option>
+       <option value="egg">Vegetarian + Eggs</option>
+       <option value="mixed">Mixed diet</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>Food budget</label>
+      <select id="budget">
+       <option>Budget-friendly</option>
+       <option>Moderate</option>
+      </select>
+     </div>
+     <div class="field">
+      <label>Wake-up time</label>
+      <input type="time" id="wake" value="07:00">
+     </div>
+     <div class="field">
+      <label>Meals per day</label>
+      <select id="mealCount">
+       <option value="4">3 meals + 1 snack</option>
+       <option value="5">3 meals + 2 snacks</option>
+      </select>
+     </div>
+     <div class="field full">
+      <label>Foods to avoid (optional)</label>
+      <input type="text" id="avoid" placeholder="Example: peanuts, brinjal">
+     </div>
+     <div class="field full">
+      <button class="btn" type="submit">Generate my meal plan ✨</button>
+     </div>
+    </form>
+    <p style="font-size:11px;color:#68766d;margin-top:15px">
+     These are general meal ideas, not a medical diet.
+    </p>
+   </div>
+   <div class="panel">
+    <h2 style="color:#173d32;margin-bottom:15px">Your sample meal plan</h2>
+    <div id="mealList">
+     <div class="meal">
+      <div class="meal-icon">🥣</div>
+      <div><h3>Breakfast - Vegetable upma</h3><p>Upma with vegetables and curd.</p></div>
+      <time>8:00 AM</time>
+     </div>
+     <div class="meal">
+      <div class="meal-icon">🍛</div>
+      <div><h3>Lunch - Rice and dal</h3><p>Rice, dal and seasonal vegetable curry.</p></div>
+      <time>1:00 PM</time>
+     </div>
+     <div class="meal">
+      <div class="meal-icon">🍌</div>
+      <div><h3>Snack - Seasonal fruit</h3><p>Choose an affordable seasonal fruit.</p></div>
+      <time>4:30 PM</time>
+     </div>
+     <div class="meal">
+      <div class="meal-icon">🥬</div>
+      <div><h3>Dinner - Chapati and dal</h3><p>Chapati with dal and vegetables.</p></div>
+      <time>7:30 PM</time>
+     </div>
+    </div>
+    <div class="disclaimer">
+     Important: People with high blood pressure, diabetes, kidney
+     conditions, allergies or other medical needs should get
+     personalized meal advice from a qualified doctor or dietitian.
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="page" id="foods">
+ <div class="container">
+  <div class="page-title">
+   <div class="tagline">EVERYDAY FOOD GUIDE</div>
+   <h1>Know what is on your plate.</h1>
+   <p>Explore everyday ingredients and simple ways to include variety in your meals.</p>
+  </div>
+  <div class="searchbar">
+   <input type="search" id="foodSearch" placeholder="Search food...">
+   <select id="foodCategory">
+    <option value="all">All categories</option>
+    <option value="grains">Grains</option>
+    <option value="protein">Protein</option>
+    <option value="vegetables">Vegetables</option>
+    <option value="fruits">Fruits</option>
+    <option value="dairy">Dairy</option>
+   </select>
+  </div>
+  <div class="food-grid" id="foodGrid"></div>
+ </div>
+</section>
+<section class="page" id="budget">
+ <div class="container">
+  <div class="page-title">
+   <div class="tagline">GOOD FOOD, SENSIBLE SPENDING</div>
+   <h1>Eat well without spending too much.</h1>
+   <p>Healthy meal ideas can start with simple ingredients available in your kitchen.</p>
+  </div>
+  <div class="cards" style="padding-bottom:75px">
+   <div class="card budget-card">
+    <div class="emoji">🌞</div>
+    <h3>Breakfast Ideas</h3>
+    <ul>
+     <li>Vegetable upma</li>
+     <li>Idli with sambar</li>
+     <li>Ragi porridge</li>
+     <li>Boiled egg, if suitable</li>
+     <li>Vegetable dosa</li>
+    </ul>
+   </div>
+   <div class="card budget-card">
+    <div class="emoji">🍚</div>
+    <h3>Lunch Ideas</h3>
+    <ul>
+     <li>Rice with dal</li>
+     <li>Seasonal vegetable curry</li>
+     <li>Curd, if suitable</li>
+     <li>Chickpea curry</li>
+     <li>Vegetable khichdi</li>
+    </ul>
+   </div>
+   <div class="card budget-card">
+    <div class="emoji">🌙</div>
+    <h3>Dinner Ideas</h3>
+    <ul>
+     <li>Chapati with dal</li>
+     <li>Vegetable khichdi</li>
+     <li>Rice with vegetable stew</li>
+     <li>Dal with vegetables</li>
+     <li>Simple homemade meals</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="page" id="about">
+ <div class="container">
+  <div class="page-title">
+   <div class="tagline">ABOUT SMARTPLATE AI</div>
+   <h1>Food guidance that feels simple and human.</h1>
+  </div>
+  <div class="about">
+   <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=1000&q=85" alt="Fresh vegetables and food">
+   <div>
+    <h2 style="color:#173d32;margin-bottom:15px">Healthy eating is not one-size-fits-all.</h2>
+    <p>SmartPlate AI is designed around one simple idea: food guidance should respect people's routines, budgets, preferences and individual needs.</p>
+    <p>It brings meal ideas, a food guide and budget-friendly planning together in one easy place.</p>
+    <p>Our goal is to make everyday food decisions less confusing and help people build practical habits.</p>
+    <br>
+    <button class="btn" data-go="planner">Try the meal planner ↗</button>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="page" id="contact">
+ <div class="container">
+  <div class="page-title">
+   <div class="tagline">GET IN TOUCH</div>
+   <h1>We would love to hear from you.</h1>
+   <p>Share your questions, suggestions and ideas to improve SmartPlate AI.</p>
+  </div>
+  <div class="contact">
+   <div class="contact-info">
+    <h2>Your feedback matters 💚</h2>
+    <p>SmartPlate AI is a food guidance concept. Tell us what features would make meal planning more useful for you.</p>
+    <p>✉ hello@smartplateai.example</p>
+    <p>🌱 Simple ideas. Everyday ingredients.</p>
+   </div>
+   <div class="panel">
+    <form id="contactForm" class="contact-form">
+     <div class="field">
+      <label>Your name</label>
+      <input type="text" id="name" required placeholder="Enter your name">
+     </div>
+     <div class="field">
+      <label>Email address</label>
+      <input type="email" id="email" required placeholder="Enter your email">
+     </div>
+     <div class="field">
+      <label>Your message</label>
+      <textarea id="message" required placeholder="Write your message..."></textarea>
+     </div>
+     <button class="btn" type="submit">Submit feedback ↗</button>
+     <p style="font-size:11px;color:#68766d">
+      Demo form: this displays a confirmation but does not send information to a server.
+     </p>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="container">
+  <a href="#home" class="brand" data-page="home">SmartPlate<span style="color:#c9dc8b">AI.</span></a>
+  <p>Your friendly everyday food companion. Simple meal ideas, practical planning and better habits.</p>
+  <div class="footer-links">
+   <a href="#home" data-page="home">Home</a>
+   <a href="#planner" data-page="planner">Meal Planner</a>
+   <a href="#foods" data-page="foods">Food Guide</a>
+   <a href="#budget" data-page="budget">Budget Meals</a>
+   <a href="#about" data-page="about">About</a>
+   <a href="#contact" data-page="contact">Contact</a>
+  </div>
+  <div class="copyright">© 2026 SmartPlate AI. General food information only, not medical advice.</div>
+ </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+function showPage(id){
+ const pages=document.querySelectorAll('.page');
+ pages.forEach(page=>page.classList.toggle('active',page.id===id));
+ document.querySelectorAll('[data-page]').forEach(link=>{
+  link.classList.toggle('active',link.dataset.page===id);
+ });
+ document.getElementById('nav').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+
+ if(location.hash!=='#'+id){
+  history.pushState(null,'','#'+id);
+ }
+}
+document.querySelectorAll('[data-page]').forEach(link=>{
+ link.addEventListener('click',function(e){
+  e.preventDefault();
+  showPage(this.dataset.page);
+ });
+});
+document.querySelectorAll('[data-go]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  showPage(button.dataset.go);
+ });
+});
+document.getElementById('menuBtn').addEventListener('click',()=>{
+ document.getElementById('nav').classList.toggle('open');
+});
+window.addEventListener('popstate',()=>{
+ showPage(location.hash.substring(1)||'home');
+});
+if(location.hash){
+ showPage(location.hash.substring(1));
+}
+function notify(message){
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.classList.add('show');
+ setTimeout(()=>toast.classList.remove('show'),2500);
+}
+const foods=[
+ {name:'Rice',emoji:'🍚',cat:'grains',desc:'A familiar staple that pairs well with dal and vegetables.'},
+ {name:'Ragi',emoji:'🌾',cat:'grains',desc:'A millet used in porridge, dosa and other dishes.'},
+ {name:'Dal',emoji:'🥣',cat:'protein',desc:'Lentils are a practical source of plant protein and fibre.'},
+ {name:'Egg',emoji:'🥚',cat:'protein',desc:'A convenient protein option for people who eat eggs.'},
+ {name:'Chickpeas',emoji:'🫘',cat:'protein',desc:'Can be used in curries, sundal and salads.'},
+ {name:'Spinach',emoji:'🥬',cat:'vegetables',desc:'A leafy vegetable for dal, curry and other dishes.'},
+ {name:'Carrot',emoji:'🥕',cat:'vegetables',desc:'A versatile vegetable for upma and mixed dishes.'},
+ {name:'Banana',emoji:'🍌',cat:'fruits',desc:'A convenient fruit option that is widely available.'},
+ {name:'Guava',emoji:'🍈',cat:'fruits',desc:'A seasonal fruit option. Wash before eating.'},
+ {name:'Curd',emoji:'🥛',cat:'dairy',desc:'A familiar dairy food. Choose according to your needs.'}
+];
+function displayFoods(){
+ const search=document.getElementById('foodSearch').value.toLowerCase();
+ const category=document.getElementById('foodCategory').value;
+ const filtered=foods.filter(food=>{
+  return (category==='all'||food.cat===category)&&
+   food.name.toLowerCase().includes(search);
+ });
+ document.getElementById('foodGrid').innerHTML=filtered.length?
+ filtered.map(food=>`
+  <div class="food-card">
+   <div class="food-image">${food.emoji}</div>
+   <div class="food-content">
+    <h3>${food.name}</h3>
+    <p>${food.desc}</p>
+    <span class="pill">${food.cat}</span>
+   </div>
+  </div>
+ `).join(''):
+ '<p>No matching food found. Try another search.</p>';
+}
+document.getElementById('foodSearch').addEventListener('input',displayFoods);
+document.getElementById('foodCategory').addEventListener('change',displayFoods);
+displayFoods();
+const mealData={
+ veg:[
+  ['🥣','Breakfast - Vegetable upma','Vegetable upma with curd.'],
+  ['🍛','Lunch - Rice and dal','Rice, dal and seasonal vegetables.'],
+  ['🍌','Snack - Seasonal fruit','Choose an affordable seasonal fruit.'],
+  ['🥬','Dinner - Chapati and dal','Chapati with dal and vegetables.']
+ ],
+ egg:[
+  ['🥚','Breakfast - Idli and egg','Idli with sambar and egg.'],
+  ['🍛','Lunch - Rice and dal','Rice, dal and seasonal vegetables.'],
+  ['🍎','Snack - Fruit','Choose a fruit you enjoy.'],
+  ['🥗','Dinner - Vegetable khichdi','Vegetable khichdi with curd, if suitable.']
+ ],
+ mixed:[
+  ['🥣','Breakfast - Vegetable dosa','Dosa with sambar.'],
+  ['🍚','Lunch - Rice and protein','Rice, dal and a suitable protein option.'],
+  ['🍊','Snack - Seasonal fruit','A simple seasonal fruit snack.'],
+  ['🥬','Dinner - Chapati and vegetables','Chapati, dal and vegetables.']
+ ]
+};
+function formatTime(time,minutes){
+ const [h,m]=time.split(':').map(Number);
+ const date=new Date(2000,0,1,h,m+minutes);
+ return date.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+}
+document.getElementById('plannerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const diet=document.getElementById('diet').value;
+ const wake=document.getElementById('wake').value;
+ const avoid=document.getElementById('avoid').value.toLowerCase();
+ const count=document.getElementById('mealCount').value;
+ const meals=mealData[diet];
+ const offsets=[60,360,570,750];
+
+ let output=meals.map((meal,index)=>{
+  let title=meal[1];
+  let description=meal[2];
+
+  if(avoid && avoid.split(',').some(item=>
+   item.trim() && (title+' '+description).toLowerCase().includes(item.trim())
+  )){
+   title='Choose an alternative meal';
+   description='Replace this suggestion with a food that suits your preferences.';
+  }
+
+  return `
+   <div class="meal">
+    <div class="meal-icon">${meal[0]}</div>
+    <div><h3>${title}</h3><p>${description}</p></div>
+    <time>${formatTime(wake,offsets[index])}</time>
+   </div>
+  `;
+ });
+
+ if(count==='5'){
+  output.splice(3,0,`
+   <div class="meal">
+    <div class="meal-icon">🥜</div>
+    <div><h3>Extra snack - Choose a suitable snack</h3><p>For example, roasted chana if suitable.</p></div>
+    <time>${formatTime(wake,660)}</time>
+   </div>
+  `);
+ }
+ document.getElementById('mealList').innerHTML=output.join('');
+ notify('Your sample meal plan is ready!');
+});
+document.getElementById('contactForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ notify('Thank you! Your feedback was entered in this demo.');
+ this.reset();
+});
+</script>
+</body>
+</html>

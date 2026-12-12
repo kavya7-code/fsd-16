@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Explorer - Tourist Places</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f7fa;
+}
+
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    background: #073b4c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ffd166;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+
+.home {
+    height: 600px;
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.home-content h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    font-size: 21px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #ffd166;
+    color: #073b4c;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: white;
+}
+
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    color: #073b4c;
+    margin-bottom: 40px;
+}
+
+
+
+.tour-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.tour-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.tour-card:hover {
+    transform: translateY(-8px);
+}
+
+.tour-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.tour-info {
+    padding: 20px;
+}
+
+.tour-info h3 {
+    color: #073b4c;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.tour-info p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.tour-info button {
+    margin-top: 15px;
+    background: #073b4c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.organizers {
+    background: #e8f1f5;
+}
+
+.organizer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.organizer-card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.organizer-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.organizer-card h3 {
+    color: #073b4c;
+    margin-bottom: 10px;
+}
+
+
+.contact-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.contact-container textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.contact-container button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: #073b4c;
+    color: white;
+    font-size: 17px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+footer {
+    background: #073b4c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .home-content h1 {
+        font-size: 35px;
+    }
+
+    .home-content p {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+    <div class="logo">Travel<span>Explorer</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#tours">Tours</a>
+        <a href="#organizers">Organizers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+
+<section class="home" id="home">
+    <div class="home-content">
+        <h1>Explore The World</h1>
+        <p>Discover beautiful places and create unforgettable memories.</p>
+        <a href="#tours" class="btn">Explore Tours</a>
+    </div>
+</section>
+
+
+<section id="tours">
+    <h2 class="section-title">Popular Tourist Places</h2>
+
+    <div class="tour-container">
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800" alt="Taj Mahal">
+            <div class="tour-info">
+                <h3>Agra</h3>
+                <p>Visit the beautiful Taj Mahal and explore India's history.</p>
+                <button onclick="bookTour('Agra')">Book Tour</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800" alt="Goa">
+            <div class="tour-info">
+                <h3>Goa</h3>
+                <p>Enjoy beautiful beaches, sunsets and exciting activities.</p>
+                <button onclick="bookTour('Goa')">Book Tour</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=800" alt="Jaipur">
+            <div class="tour-info">
+                <h3>Jaipur</h3>
+                <p>Explore royal palaces, forts and colorful markets.</p>
+                <button onclick="bookTour('Jaipur')">Book Tour</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800" alt="Kerala">
+            <div class="tour-info">
+                <h3>Kerala</h3>
+                <p>Experience green landscapes and beautiful backwaters.</p>
+                <button onclick="bookTour('Kerala')">Book Tour</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800" alt="Manali">
+            <div class="tour-info">
+                <h3>Manali</h3>
+                <p>Enjoy mountains, snowfall and peaceful nature.</p>
+                <button onclick="bookTour('Manali')">Book Tour</button>
+            </div>
+        </div>
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=800" alt="Hampi">
+            <div class="tour-info">
+                <h3>Hampi</h3>
+                <p>Discover ancient temples and historical monuments.</p>
+                <button onclick="bookTour('Hampi')">Book Tour</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="organizers" id="organizers">
+
+    <h2 class="section-title">Our Tour Organizers</h2>
+
+    <div class="organizer-container">
+
+        <div class="organizer-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Organizer">
+            <h3>Rahul Kumar</h3>
+            <p>Travel Manager</p>
+        </div>
+
+        <div class="organizer-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Organizer">
+            <h3>Priya Sharma</h3>
+            <p>Tour Guide</p>
+        </div>
+
+        <div class="organizer-card">
+            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Organizer">
+            <h3>Arjun Reddy</h3>
+            <p>Travel Coordinator</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-container">
+
+        <form onsubmit="sendMessage(event)">
+
+            <input type="text" id="name"
+            placeholder="Enter Your Name" required>
+
+            <input type="email" id="email"
+            placeholder="Enter Your Email" required>
+
+            <input type="tel" id="phone"
+            placeholder="Enter Your Phone Number" required>
+
+            <textarea id="message"
+            placeholder="Enter Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>© 2026 Travel Explorer. All Rights Reserved.</p>
+    <p>Explore More | Travel More | Live More</p>
+</footer>
+
+
+<script>
+
+function bookTour(place) {
+    alert("You selected the " + place + " tour!");
+}
+
+function sendMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    alert("Thank you " + name + "! Your demo message has been received.");
+
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
