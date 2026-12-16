@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuilderZ Interior Design</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .carousel-inner img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .section-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .more-images img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: lightgray;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-inner img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top bg-secondary px-3 py-2">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white fs-3 fw-bold" href="#home">
+            <i class="bi bi-house-door"></i> BuilderZ
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#myNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#home"
+   onmouseover="this.style.transform='scale(1.2)'"
+   onmouseout="this.style.transform='scale(1)'">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#about"
+   onmouseover="this.style.transform='scale(1.2)'"
+   onmouseout="this.style.transform='scale(1)'">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#services"
+   onmouseover="this.style.transform='scale(1.2)'"
+   onmouseout="this.style.transform='scale(1)'">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#contact"
+   onmouseover="this.style.transform='scale(1.2)'""
+   onmouseout="this.style.transform='scale(1)'">Contact us</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="bg-dark py-3" id="home">
+    <div id="homeSlider" class="carousel slide w-75 mx-auto" data-bs-ride="carousel" data-bs-interval="3500">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://cdn.home-designing.com/wp-content/uploads/2019/04/living-room-pendant-light.jpg" class="d-block" alt="Art room design">
+                <div class="carousel-caption bg-dark bg-opacity-75 rounded p-2">
+                    <h5>Want to design an art room?</h5>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk2vcJjoyZ2h2DikEkRGi_sHClePfSt4mxQK22fkMW5zdGoolA6HglmjaW&s=10" class="d-block" alt="Modern living room">
+                <div class="carousel-caption bg-dark bg-opacity-75 rounded p-2">
+                    <h5>How about having a wide spacious and pleasant look :)</h5>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://img.staticmb.com/mbcontent/images/crop/uploads/ver2/XIwvQlc61t8ZIpanz4mAnTU41ZnE4mNCtZNS-IzFriOWTw/indian-style-home-decor_0_1200.jpg" class="d-block" alt="Beautiful interior">
+                <div class="carousel-caption bg-dark bg-opacity-75 rounded p-2">
+                    <h5>Make your dream home beautiful with us!</h5>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#homeSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#homeSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<section class="py-5" id="about">
+    <div class="container">
+
+        <h2 class="text-center text-decoration-underline fs-3 fw-bold mb-3">What we do</h2>
+
+        <p class="text-center mb-4 mx-auto">
+            We are a team of highly dedicated and experienced
+            interior designers to perfectly interpret the likings
+            of our clients and customize the interior designing
+            in accordance to their needs and budget.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="text-center p-3">
+                    <img src="https://images.livspace-cdn.com/w:3840/plain/https%3A%2F%2Fjumanji.livspace-cdn.com%2Fmagazine%2Fwp-content%2Fuploads%2Fsites%2F2%2F2020%2F07%2F03164107%2Fcover-1-6.jpg" class="section-img" alt="Home interior">
+
+                    <h5 class="mt-3">Home interior</h5>
+
+                    <p>
+                        Explore home interior design collection by
+                        expert for your home to complement your
+                        style. The latest inspiring designs and
+                        trends for Bedroom, Living room, etc...
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center p-3">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrcfoohZD0t_Vh7DwErKnzl6SmLDwqW5aX6Yko1vsY0R-RLGsBdYmeXvY3&s=10" class="section-img" alt="Industrial interior">
+
+                    <h5 class="mt-3">Industrial interior</h5>
+
+                    <p>
+                        As the name suggests, this type of designing
+                        is for a factory, warehouse or something
+                        related to it. The designer doesn't need to
+                        make it like a home or office interiors.
+                        It can be either like a factory or a warehouse.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center p-3">
+                    <img src="https://thumbs.dreamstime.com/b/ornate-indian-interior-marigold-garlands-traditional-decor-warm-lighting-richly-decorated-featuring-carved-wooden-389761162.jpg" class="section-img" alt="Traditional interior">
+
+                    <h5 class="mt-3">Traditional interior</h5>
+
+                    <p>
+                        Here the design has a touch from our
+                        old classic. The use of wooden furniture
+                        with the style used by traditional craftsmen
+                        is one of its elements. Traditional paintings
+                        and other elements give a traditional look.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="py-5 border-top">
+    <div class="container">
+
+        <h2 class="text-center text-decoration-underline fs-3 fw-bold mb-3">
+            What makes us special
+        </h2>
+
+        <p class="text-center mx-auto">
+            Our mission is to deliver high quality interior design
+            that meets the wishes and dreams of our clients and put
+            that design into practice to make an amazing and warm
+            place for everyday life. And we are proud to say that
+            we have been successful in doing so for the past 20 years.
+        </p>
+
+        <p class="text-center mb-4 mx-auto">
+            We interior designers bring to life an artistic vision
+            for work and living spaces, seeing out a project from
+            conception to creation. Design plans should be cognizant
+            of safety and functionality requirements.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <img src="https://images.squarespace-cdn.com/content/v1/62eb9c2e5dc0b92738fe2e42/9427e5f2-6c43-4f87-9418-87fbd4552774/CS+ED-8.jpg" class="section-img border border-2" alt="Modern office design">
+
+                <p class="text-center mt-2">
+                    Modern interior designs for offices and working spaces.
+                    They are designed to be functional and also to give
+                    a pleasant look to the working people.
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <img src="https://cdn.prod.website-files.com/65eede53df668d7015c0bd8c/6982eca79a73fd797f1aacd0_6982eca66f378d4faa09f4f6_interior-style-names-green-neutrals-wood-1769437257_thumb_500.png" class="section-img border border-2" alt="Green interior design">
+
+                <p class="text-center mt-2">
+                    We can build and design an interior with
+                    greenery and natural elements. Greenery is
+                    a very important element in interior designing
+                    as it gives a pleasant and peaceful look.
+                </p>
+            </div>
+
+        </div>
+
+        <h3 class="text-center fs-4 fw-bold text-decoration-underline my-4">
+            We can build any type of design for you in your budget and space.
+        </h3>
+
+    </div>
+</section>
+
+<section class="py-5" id="services">
+    <div class="container">
+
+        <h2 class="text-center text-decoration-underline fs-3 fw-bold mb-3">
+            Service we offer
+        </h2>
+
+        <p class="text-center mb-4">
+            We offer top-notch interior design services within
+            your space and budget constraints. Call our team
+            for quality interior design services.
+            Professional designers. 100% customisable.
+            No hidden charges. 20 years expertise.
+            And it's all in your own budget.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="text-center mb-4">
+
+                    <h3>Hall</h3>
+
+                    <img src="https://www.beautifulhomes.asianpaints.com/content/dam/asianpaintsbeautifulhomes/gallery/tv-unit-design/modern-minimalist-tv-unit-with-textured-wooden-back-panel-and-black-framed-glass-display-cabinets/tv-unit-with-wooden-back-panel-and-floating-grey-console.jpg.transform/bh-gallery-listing/image.webp" class="service-img" alt="Hall interior">
+
+                    <button class="btn btn-secondary rounded-pill px-4 py-2 mt-2" onclick="showMore('hallImages', this)">
+                        <i class="bi bi-arrow-down"></i> see more
+                    </button>
+
+                    <div class="d-none mt-3 more-images" id="hallImages">
+
+                        <img src="https://i.pinimg.com/736x/56/11/e1/5611e1df71306c8c7f72046d8d0c1166.jpg" alt="Hall design 2">
+                        <img src="https://images.adsttc.com/media/images/6202/6fd0/28b7/b51e/5a0c/db52/newsletter/4-andre-scarpa.jpg?1644326871" alt=""Hall design 3">
+                        <img src="https://cdn.home-designing.com/wp-content/uploads/2025/04/simple-wall-mounted-tv-600x450.jpg" alt="Hall design 4">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center mb-4">
+
+                    <h3>Kitchen</h3>
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAEc8y_DchmRPFbufOuuia4Y5gdFoC2lsfb3-1EP1JfJd3vll5jQ2w8WfR&s=10" class="service-img" alt="Kitchen interior">
+
+                    <button class="btn btn-secondary rounded-pill px-4 py-2 mt-2" onclick="showMore('kitchenImages', this)">
+                        <i class="bi bi-arrow-down"></i> see more
+                    </button>
+
+                    <div class="d-none mt-3 more-images" id="kitchenImages">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgEOg2kIt2vXq9yqzN2BvaCsdByrebaKknTQAzEvrWRg&s=10" alt="Kitchen design 2">
+
+                        <img src="https://hips.hearstapps.com/hmg-prod/images/hbx050123napiers-005-preview-642dcd73da1ca.jpg?crop=1.00xw:0.751xh;0,0.185xh&resize=1200:*" alt="Kitchen design 3">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRObPRVEWkIn6AOzMRGymoOabCIo34zDu3PN6TXVB2cMCLXW2ZEfmKjL5Q&s=10" alt="Kitchen design 4">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center mb-4">
+
+                    <h3>Bedroom</h3>
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBw_mGfl8-NKvux9SlmmzqU2lvKGAT6uoidLGxupNuw00GtUDSvK9OcZ9q&s=10" class="service-img" alt="Bedroom interior">
+
+                    <button class="btn btn-secondary rounded-pill px-4 py-2 mt-2" onclick="showMore('bedroomImages', this)">
+                        <i class="bi bi-arrow-down"></i> see more
+                    </button>
+
+                    <div class="d-none mt-3 more-images" id="bedroomImages">
+
+                        <img src="https://img.staticmb.com/mbimages/interiorDesignerCMS/decorPartner/4066/projectImage/20251028160657bedidcdip99.jpg.webp" alt="Bedroom design 2">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVOVflLKcEZzv0e43cU0_uJv24lGF66qMX3ssB1d0GbjNAXNnt-5HbKL8&s=10" alt="Bedroom design 3">
+
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw4sDLw0tlmp7Apw_8Tnl7BVOTSBtVBZ23GqftcNxgmEyRZKaiD_jeWygK&s=10" alt="Bedroom design 4">
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="bg-secondary text-white text-center py-4" id="contact">
+    <div class="container">
+
+        <h2> contact us?</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <h5>You can contact us directly by this :</h5>
+
+                <p>
+                    phone: +919392831894 <br>
+                    mail: keerthikavyanjali@gmail.com
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <h5>Contact us by filling out the form</h5>
+
+                <a href="#" class="btn btn-outline-light rounded-pill" data-bs-toggle="modal" data-bs-target="#contactModal">
+                    Click on me for filling out a form
+                </a>
+            </div>
+
+            <div class="col-md-4 text-white">
+                <h5 class="fw-bold">Address :</h5>
+
+                <p>
+                    H.no : 2-14/2 <br>
+                    sr nagar small park <br>
+                    Location:
+
+                    <a href="https://maps.app.goo.gl/waRhXhhdo5UKrSFeA" target="_blank" class="text-white text-decoration-underline">
+                        https://maps.app.goo.gl/waRhXhhdo5UKrSFeA
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+        <p class="mt-4 mb-2">
+            you can also contact us by:
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 fs-4 social-links">
+            <a href="#" aria-label="Instagram">
+                <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="Facebook">
+                <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="#" aria-label="Twitter">
+                <i class="bi bi-twitter"></i>
+            </a>
+        </div>
+
+        <p class="small mt-3 mb-0">
+            ©BuilderZ, All Rights Reserved
+        </p>
+
+    </div>
+</section>
+
+<div class="modal fade" id="contactModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Contact BuilderZ
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="contactForm">
+
+                    <label class="mb-2">Your Name</label>
+                    <input type="text" class="form-control mb-3" placeholder="Enter your name" required>
+
+                    <label class="mb-2">Email</label>
+                    <input type="email" class="form-control mb-3" placeholder="Enter your email" required>
+
+                    <label class="mb-2">Phone Number</label>
+                    <input type="tel" class="form-control mb-3" placeholder="Enter your phone number" required>
+
+                    <label class="mb-2">Your Message</label>
+                    <textarea class="form-control mb-3" rows="4" placeholder="Write your message" required></textarea>
+
+                    <button type="submit" class="btn btn-dark w-100 mt-2">
+                        Submit
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function showMore(id, el) {
+        let x = document.getElementById(id);
+
+        x.classList.toggle("d-none");
+
+        if (x.classList.contains("d-none")) {
+            el.innerHTML = '<i class="bi bi-arrow-down"></i> see more';
+        } else {
+            el.innerHTML = '<i class="bi bi-arrow-up"></i> see less';
+        }
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        alert("Thank you! Your details have been submitted.");
+
+        this.reset();
+
+        let modalElement = document.getElementById("contactModal");
+        let modal = bootstrap.Modal.getInstance(modalElement);
+
+        if (modal) {
+            modal.hide();
+        }
+    });
+</script>
+
+</body>
+</html>
